@@ -12,6 +12,7 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.techinova.almoxarifado.R;
 import com.techinova.almoxarifado.databinding.ActivityLoginBinding;
 import com.techinova.almoxarifado.util.MensagensAuth;
+import com.techinova.almoxarifado.util.Teclado;
 import com.techinova.almoxarifado.util.Validacao;
 
 public class LoginActivity extends AppCompatActivity {
@@ -65,6 +66,7 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
+        Teclado.esconder(binding.getRoot());
         setCarregando(true);
         auth.signInWithEmailAndPassword(email, senha).addOnCompleteListener(task -> {
             setCarregando(false);

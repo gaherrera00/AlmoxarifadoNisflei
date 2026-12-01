@@ -1,5 +1,6 @@
 package com.techinova.almoxarifado.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
@@ -13,12 +14,14 @@ import com.google.firebase.firestore.ListenerRegistration;
 import com.techinova.almoxarifado.R;
 import com.techinova.almoxarifado.data.EstoqueRepository;
 import com.techinova.almoxarifado.data.ItemRepository;
+import com.techinova.almoxarifado.data.RequisicaoRepository;
 import com.techinova.almoxarifado.data.Retorno;
 import com.techinova.almoxarifado.databinding.ActivityItemDetalheBinding;
 import com.techinova.almoxarifado.model.Item;
 import com.techinova.almoxarifado.model.Perfil;
 import com.techinova.almoxarifado.util.Numeros;
 import com.techinova.almoxarifado.util.Sessao;
+import com.techinova.almoxarifado.util.Teclado;
 
 /** Ficha do item, atualizada em tempo real. */
 public class ItemDetalheActivity extends AppCompatActivity {
@@ -29,6 +32,7 @@ public class ItemDetalheActivity extends AppCompatActivity {
     private ListenerRegistration registro;
     private String codigo;
     private String unidadeAtual = "";
+    private String descricaoAtual = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,6 +51,13 @@ public class ItemDetalheActivity extends AppCompatActivity {
 
         if (Sessao.ehAlmoxarife()) {
             binding.cardEntrada.setVisibility(View.VISIBLE);
+            binding.btnHistorico.setVisibility(View.VISIBLE);
+            binding.btnHistorico.setOnClickListener(v -> {
+                Intent intent = new Intent(this, MovimentosActivity.class);
+                intent.putExtra(MovimentosActivity.EXTRA_CODIGO, codigo);
+                intent.putExtra(MovimentosActivity.EXTRA_DESCRICAO, descricaoAtual);
+                startActivity(intent);
+            });
             binding.btnEntrada.setOnClickListener(v -> registrarEntrada());
             binding.etQtdEntrada.setOnEditorActionListener((v, actionId, event) -> {
                 if (actionId == EditorInfo.IME_ACTION_DONE) {
@@ -55,7 +66,44 @@ public class ItemDetalheActivity extends AppCompatActivity {
                 }
                 return false;
             });
+        } else {
+            binding.cardRequisicao.setVisibility(View.VISIBLE);
+            binding.btnRequisitar.setOnClickListener(v -> requisitar());
+            binding.etQtdReq.setOnEditorActionListener((v, actionId, event) -> {
+                if (actionId == EditorInfo.IME_ACTION_DONE) {
+                    requisitar();
+                    return true;
+                }
+                return false;
+            });
         }
+    }
+
+    private void requisitar() {
+        binding.tilQtdReq.setError(null);
+        CharSequence digitado = binding.etQtdReq.getText();
+        Long quantidade = Numeros.inteiroPositivo(digitado == null ? "" : digitado.toString());
+        if (quantidade == null) {
+            binding.tilQtdReq.setError(getString(R.string.erro_quantidade_invalida));
+            return;
+        }
+
+        Teclado.esconder(binding.getRoot());
+        binding.btnRequisitar.setEnabled(false);
+        RequisicaoRepository.criar(codigo, descricaoAtual, unidadeAtual, quantidade, new Retorno<Void>() {
+            @Override
+            public void ok(Void resultado) {
+                binding.btnRequisitar.setEnabled(true);
+                binding.etQtdReq.setText("");
+                Snackbar.make(binding.getRoot(), R.string.requisicao_enviada, Snackbar.LENGTH_LONG).show();
+            }
+
+            @Override
+            public void erro(String mensagem) {
+                binding.btnRequisitar.setEnabled(true);
+                Snackbar.make(binding.getRoot(), mensagem, Snackbar.LENGTH_LONG).show();
+            }
+        });
     }
 
     private void registrarEntrada() {
@@ -67,6 +115,7 @@ public class ItemDetalheActivity extends AppCompatActivity {
             return;
         }
 
+        Teclado.esconder(binding.getRoot());
         binding.btnEntrada.setEnabled(false);
         EstoqueRepository.registrarEntrada(codigo, quantidade, new Retorno<Long>() {
             @Override
@@ -120,6 +169,8 @@ public class ItemDetalheActivity extends AppCompatActivity {
 
     protected void exibir(Item item) {
         unidadeAtual = item.getUnidade();
+        descricaoAtual = item.getDescricao();
+        binding.tvAlerta.setVisibility(item.abaixoDoMinimo() ? View.VISIBLE : View.GONE);
         binding.tvDescricao.setText(item.getDescricao());
         binding.tvCodigo.setText(getString(R.string.ficha_codigo, item.getCodigo()));
         binding.tvUnidade.setText(getString(R.string.ficha_unidade, item.getUnidade()));
