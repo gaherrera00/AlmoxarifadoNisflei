@@ -13,6 +13,7 @@ import com.google.firebase.firestore.ListenerRegistration;
 import com.techinova.almoxarifado.R;
 import com.techinova.almoxarifado.data.EstoqueRepository;
 import com.techinova.almoxarifado.data.ItemRepository;
+import com.techinova.almoxarifado.data.RequisicaoRepository;
 import com.techinova.almoxarifado.data.Retorno;
 import com.techinova.almoxarifado.databinding.ActivityItemDetalheBinding;
 import com.techinova.almoxarifado.model.Item;
@@ -29,6 +30,7 @@ public class ItemDetalheActivity extends AppCompatActivity {
     private ListenerRegistration registro;
     private String codigo;
     private String unidadeAtual = "";
+    private String descricaoAtual = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,7 +57,43 @@ public class ItemDetalheActivity extends AppCompatActivity {
                 }
                 return false;
             });
+        } else {
+            binding.cardRequisicao.setVisibility(View.VISIBLE);
+            binding.btnRequisitar.setOnClickListener(v -> requisitar());
+            binding.etQtdReq.setOnEditorActionListener((v, actionId, event) -> {
+                if (actionId == EditorInfo.IME_ACTION_DONE) {
+                    requisitar();
+                    return true;
+                }
+                return false;
+            });
         }
+    }
+
+    private void requisitar() {
+        binding.tilQtdReq.setError(null);
+        CharSequence digitado = binding.etQtdReq.getText();
+        Long quantidade = Numeros.inteiroPositivo(digitado == null ? "" : digitado.toString());
+        if (quantidade == null) {
+            binding.tilQtdReq.setError(getString(R.string.erro_quantidade_invalida));
+            return;
+        }
+
+        binding.btnRequisitar.setEnabled(false);
+        RequisicaoRepository.criar(codigo, descricaoAtual, unidadeAtual, quantidade, new Retorno<Void>() {
+            @Override
+            public void ok(Void resultado) {
+                binding.btnRequisitar.setEnabled(true);
+                binding.etQtdReq.setText("");
+                Snackbar.make(binding.getRoot(), R.string.requisicao_enviada, Snackbar.LENGTH_LONG).show();
+            }
+
+            @Override
+            public void erro(String mensagem) {
+                binding.btnRequisitar.setEnabled(true);
+                Snackbar.make(binding.getRoot(), mensagem, Snackbar.LENGTH_LONG).show();
+            }
+        });
     }
 
     private void registrarEntrada() {
@@ -120,6 +158,7 @@ public class ItemDetalheActivity extends AppCompatActivity {
 
     protected void exibir(Item item) {
         unidadeAtual = item.getUnidade();
+        descricaoAtual = item.getDescricao();
         binding.tvDescricao.setText(item.getDescricao());
         binding.tvCodigo.setText(getString(R.string.ficha_codigo, item.getCodigo()));
         binding.tvUnidade.setText(getString(R.string.ficha_unidade, item.getUnidade()));

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="acao_requisicoes_pendentes">Requisições pendentes</string>
+    <string name="acao_minhas_requisicoes">Minhas requisições</string>
+    <string name="titulo_requisicoes_pendentes">Requisições pendentes</string>
+    <string name="titulo_minhas_requisicoes">Minhas requisições</string>
+
+    <string name="vazio_req_pendentes_titulo">Nenhuma requisição pendente</string>
+    <string name="vazio_req_pendentes_msg">Quando um solicitante pedir material, o pedido aparece aqui.</string>
+    <string name="vazio_minhas_req_titulo">Você ainda não fez requisições</string>
+    <string name="vazio_minhas_req_msg">Abra a ficha de um item e toque em Requisitar.</string>
+    <string name="erro_carregar_requisicoes">Não foi possível carregar as requisições.</string>
+
+    <string name="req_quantidade_fmt">Quantidade: %1$d %2$s</string>
+    <string name="req_solicitante_fmt">Solicitante: %1$s</string>
+    <string name="req_data_fmt">Pedido em %1$s</string>
+    <string name="status_pendente">Pendente</string>
+    <string name="status_atendida">Atendida</string>
+
+    <string name="titulo_requisitar">Requisitar material</string>
+    <string name="btn_requisitar">Requisitar</string>
+    <string name="requisicao_enviada">Requisição enviada ao almoxarife.</string>
+</resources>
