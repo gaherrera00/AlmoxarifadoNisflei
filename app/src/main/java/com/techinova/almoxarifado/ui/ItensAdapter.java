@@ -1,6 +1,7 @@
 package com.techinova.almoxarifado.ui;
 
 import android.view.LayoutInflater;
+import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
@@ -60,6 +61,9 @@ public class ItensAdapter extends ListAdapter<Item, ItensAdapter.VH> {
         binding.tvCodigo.setText(ctx.getString(R.string.item_codigo_fmt, item.getCodigo()));
         binding.tvLocal.setText(ctx.getString(R.string.item_local_fmt, item.getLocal()));
         binding.tvSaldo.setText(ctx.getString(R.string.item_saldo_fmt, item.getSaldo(), item.getUnidade()));
+        binding.tvAlerta.setVisibility(item.abaixoDoMinimo() ? View.VISIBLE : View.GONE);
+        binding.tvSaldo.setTextColor(androidx.core.content.ContextCompat.getColor(ctx,
+                item.abaixoDoMinimo() ? R.color.vermelho_alerta : R.color.laranja_seguranca));
         binding.getRoot().setOnClickListener(v -> {
             if (clique != null) {
                 clique.aoClicar(item);

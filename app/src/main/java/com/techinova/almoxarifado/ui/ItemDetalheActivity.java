@@ -1,5 +1,6 @@
 package com.techinova.almoxarifado.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
@@ -49,6 +50,13 @@ public class ItemDetalheActivity extends AppCompatActivity {
 
         if (Sessao.ehAlmoxarife()) {
             binding.cardEntrada.setVisibility(View.VISIBLE);
+            binding.btnHistorico.setVisibility(View.VISIBLE);
+            binding.btnHistorico.setOnClickListener(v -> {
+                Intent intent = new Intent(this, MovimentosActivity.class);
+                intent.putExtra(MovimentosActivity.EXTRA_CODIGO, codigo);
+                intent.putExtra(MovimentosActivity.EXTRA_DESCRICAO, descricaoAtual);
+                startActivity(intent);
+            });
             binding.btnEntrada.setOnClickListener(v -> registrarEntrada());
             binding.etQtdEntrada.setOnEditorActionListener((v, actionId, event) -> {
                 if (actionId == EditorInfo.IME_ACTION_DONE) {
@@ -159,6 +167,7 @@ public class ItemDetalheActivity extends AppCompatActivity {
     protected void exibir(Item item) {
         unidadeAtual = item.getUnidade();
         descricaoAtual = item.getDescricao();
+        binding.tvAlerta.setVisibility(item.abaixoDoMinimo() ? View.VISIBLE : View.GONE);
         binding.tvDescricao.setText(item.getDescricao());
         binding.tvCodigo.setText(getString(R.string.ficha_codigo, item.getCodigo()));
         binding.tvUnidade.setText(getString(R.string.ficha_unidade, item.getUnidade()));

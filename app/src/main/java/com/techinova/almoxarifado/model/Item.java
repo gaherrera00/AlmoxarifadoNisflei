@@ -1,6 +1,7 @@
 package com.techinova.almoxarifado.model;
 
 import com.google.firebase.firestore.DocumentSnapshot;
+import com.techinova.almoxarifado.util.RegrasEstoque;
 
 /** Item do almoxarifado. O id do documento é o código de barras. */
 public class Item {
@@ -37,6 +38,14 @@ public class Item {
 
     private static long numero(Long valor) {
         return valor == null ? 0 : valor;
+    }
+
+    public boolean abaixoDoMinimo() {
+        return RegrasEstoque.abaixoDoMinimo(saldo, minimo);
+    }
+
+    public long getFalta() {
+        return RegrasEstoque.falta(saldo, minimo);
     }
 
     public String getCodigo() {

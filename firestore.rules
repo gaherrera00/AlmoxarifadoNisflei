@@ -1,16 +1,116 @@
 rules_version = '2';
 
-// Regras PROVISÓRIAS do PR 1 (só a coleção usuarios).
-// O PR de regras (NC3) substitui este arquivo pelas regras completas.
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // ---------- funções auxiliares ----------
+    function logado() {
+      return request.auth != null;
+    }
+
+    function perfilDe(uid) {
+      return get(/databases/$(database)/documents/usuarios/$(uid)).data.get('perfil', '');
+    }
+
+    function usuarioTemDoc(uid) {
+      return exists(/databases/$(database)/documents/usuarios/$(uid));
+    }
+
+    function ehAlmoxarife() {
+      return logado() && usuarioTemDoc(request.auth.uid) && perfilDe(request.auth.uid) == 'almoxarife';
+    }
+
+    function ehSolicitante() {
+      return logado() && usuarioTemDoc(request.auth.uid) && perfilDe(request.auth.uid) == 'solicitante';
+    }
+
+    function temPerfil() {
+      return ehAlmoxarife() || ehSolicitante();
+    }
+
+    function inteiroNaoNegativo(valor) {
+      return valor is int && valor >= 0 && valor <= 999999999;
+    }
+
+    // ---------- usuarios ----------
+    // O usuário lê o próprio documento e o cria sem "perfil".
+    // O perfil só é definido no console do Firebase (NC4).
     match /usuarios/{uid} {
-      allow read: if request.auth != null && request.auth.uid == uid;
-      // O usuário cria o próprio documento, mas nunca escolhe o perfil (NC4).
-      allow create: if request.auth != null && request.auth.uid == uid
-                    && !('perfil' in request.resource.data);
+      allow read: if logado() && request.auth.uid == uid;
+      allow create: if logado() && request.auth.uid == uid
+                    && !('perfil' in request.resource.data)
+                    && request.resource.data.keys().hasOnly(['nome', 'email', 'criadoEm']);
       allow update, delete: if false;
+    }
+
+    // ---------- itens ----------
+    // Os dois perfis consultam. Só o almoxarife cria e altera o saldo.
+    match /itens/{codigo} {
+      allow read: if temPerfil();
+
+      allow create: if ehAlmoxarife()
+                    && request.resource.data.descricao is string
+                    && request.resource.data.descricao.size() > 0
+                    && request.resource.data.descricao.size() <= 80
+                    && request.resource.data.unidade is string
+                    && request.resource.data.unidade.size() > 0
+                    && request.resource.data.unidade.size() <= 6
+                    && request.resource.data.local is string
+                    && request.resource.data.local.size() > 0
+                    && request.resource.data.local.size() <= 40
+                    && inteiroNaoNegativo(request.resource.data.saldo)
+                    && inteiroNaoNegativo(request.resource.data.minimo);
+
+      // Depois de criado, só saldo e data de atualização mudam, e o saldo nunca fica negativo.
+      allow update: if ehAlmoxarife()
+                    && request.resource.data.diff(resource.data).affectedKeys()
+                         .hasOnly(['saldo', 'atualizadoEm'])
+                    && inteiroNaoNegativo(request.resource.data.saldo);
+
+      allow delete: if false;
+    }
+
+    // ---------- requisicoes ----------
+    match /requisicoes/{id} {
+      // Almoxarife vê todas. Solicitante só as próprias.
+      allow read: if ehAlmoxarife()
+                  || (ehSolicitante() && resource.data.solicitanteUid == request.auth.uid);
+
+      allow create: if ehSolicitante()
+                    && request.resource.data.solicitanteUid == request.auth.uid
+                    && request.resource.data.status == 'pendente'
+                    && request.resource.data.quantidade is int
+                    && request.resource.data.quantidade > 0
+                    && request.resource.data.quantidade <= 999999999
+                    && request.resource.data.itemId is string
+                    && exists(/databases/$(database)/documents/itens/$(request.resource.data.itemId));
+
+      // Só o almoxarife atende, e só quem está pendente passa para atendida.
+      allow update: if ehAlmoxarife()
+                    && resource.data.status == 'pendente'
+                    && request.resource.data.status == 'atendida'
+                    && request.resource.data.diff(resource.data).affectedKeys()
+                         .hasOnly(['status', 'atendidoEm', 'atendidoPorUid', 'atendidoPorNome']);
+
+      allow delete: if false;
+    }
+
+    // ---------- movimentos ----------
+    // Histórico imutável: só o almoxarife lê e cria; ninguém edita nem apaga.
+    match /movimentos/{id} {
+      allow read: if ehAlmoxarife();
+      allow create: if ehAlmoxarife()
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.tipo in ['entrada', 'saida']
+                    && request.resource.data.quantidade is int
+                    && request.resource.data.quantidade > 0
+                    && inteiroNaoNegativo(request.resource.data.saldoApos);
+      allow update, delete: if false;
+    }
+
+    // Qualquer outra coleção: negado.
+    match /{documento=**} {
+      allow read, write: if false;
     }
   }
 }
