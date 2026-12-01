@@ -13,6 +13,16 @@ public final class RegrasEstoque {
         return quantidade > 0 && saldo >= 0 && saldo + quantidade <= SALDO_MAXIMO;
     }
 
+    /** Abaixo do mínimo = saldo estritamente menor que o estoque mínimo. */
+    public static boolean abaixoDoMinimo(long saldo, long minimo) {
+        return saldo < minimo;
+    }
+
+    /** Quanto falta para chegar ao mínimo (0 se já está no mínimo ou acima). */
+    public static long falta(long saldo, long minimo) {
+        return Math.max(0, minimo - saldo);
+    }
+
     /** Uma saída só é válida se a quantidade for positiva e o saldo nunca ficar negativo. */
     public static boolean podeBaixar(long saldo, long quantidade) {
         return quantidade > 0 && saldo >= quantidade;

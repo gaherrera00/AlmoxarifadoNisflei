@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="acao_abaixo_minimo">Itens abaixo do mínimo</string>
+    <string name="titulo_abaixo_minimo">Abaixo do estoque mínimo</string>
+    <string name="vazio_abaixo_titulo">Nenhum item abaixo do mínimo</string>
+    <string name="vazio_abaixo_msg">Todos os itens estão com estoque acima do mínimo.</string>
+    <string name="alerta_abaixo_minimo">Abaixo do estoque mínimo</string>
+    <string name="erro_carregar_abaixo">Não foi possível carregar os itens.</string>
+
+    <string name="btn_historico">Histórico de movimentações</string>
+    <string name="titulo_historico">Movimentações</string>
+    <string name="vazio_mov_titulo">Nenhuma movimentação</string>
+    <string name="vazio_mov_msg">As entradas e saídas deste item aparecem aqui.</string>
+    <string name="erro_carregar_movimentos">Não foi possível carregar as movimentações.</string>
+    <string name="mov_entrada">Entrada</string>
+    <string name="mov_saida">Saída</string>
+    <string name="mov_entrada_qtd">+%1$d</string>
+    <string name="mov_saida_qtd">-%1$d</string>
+    <string name="mov_saldo_apos">Saldo após: %1$d</string>
+    <string name="mov_usuario_data">%1$s · %2$s</string>
+</resources>

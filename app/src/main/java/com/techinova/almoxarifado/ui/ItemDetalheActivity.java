@@ -88,10 +88,7 @@ public class ItemDetalheActivity extends AppCompatActivity {
             return;
         }
 
-<<<<<<< HEAD
         Teclado.esconder(binding.getRoot());
-=======
->>>>>>> 4386689966d86384b588bfb8c50e8b5217390797
         binding.btnRequisitar.setEnabled(false);
         RequisicaoRepository.criar(codigo, descricaoAtual, unidadeAtual, quantidade, new Retorno<Void>() {
             @Override
@@ -173,10 +170,10 @@ public class ItemDetalheActivity extends AppCompatActivity {
     protected void exibir(Item item) {
         unidadeAtual = item.getUnidade();
         descricaoAtual = item.getDescricao();
-<<<<<<< HEAD
         binding.tvAlerta.setVisibility(item.abaixoDoMinimo() ? View.VISIBLE : View.GONE);
-=======
->>>>>>> 4386689966d86384b588bfb8c50e8b5217390797
+
+        binding.tvAlerta.setVisibility(item.abaixoDoMinimo() ? View.VISIBLE : View.GONE);
+
         binding.tvDescricao.setText(item.getDescricao());
         binding.tvCodigo.setText(getString(R.string.ficha_codigo, item.getCodigo()));
         binding.tvUnidade.setText(getString(R.string.ficha_unidade, item.getUnidade()));

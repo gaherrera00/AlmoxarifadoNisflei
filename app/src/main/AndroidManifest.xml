@@ -60,6 +60,14 @@
             android:exported="false" />
 
         <activity
+            android:name=".ui.AbaixoMinimoActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.MovimentosActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".ui.ItemDetalheActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

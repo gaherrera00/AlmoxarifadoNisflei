@@ -41,6 +41,21 @@ public class RegrasEstoqueTest {
         assertTrue(RegrasEstoque.podeBaixar(10, 10));
     }
 
+    @Test
+    public void abaixoDoMinimo_comparaSaldoComMinimo() {
+        assertTrue(RegrasEstoque.abaixoDoMinimo(9, 10));
+        assertTrue(RegrasEstoque.abaixoDoMinimo(0, 1));
+        assertFalse(RegrasEstoque.abaixoDoMinimo(10, 10));
+        assertFalse(RegrasEstoque.abaixoDoMinimo(11, 10));
+    }
+
+    @Test
+    public void falta_nuncaFicaNegativa() {
+        assertEquals(4, RegrasEstoque.falta(6, 10));
+        assertEquals(0, RegrasEstoque.falta(10, 10));
+        assertEquals(0, RegrasEstoque.falta(15, 10));
+    }
+
     @Test(expected = IllegalArgumentException.class)
     public void saida_maiorQueOSaldoLancaExcecao() {
         RegrasEstoque.saida(5, 6);
