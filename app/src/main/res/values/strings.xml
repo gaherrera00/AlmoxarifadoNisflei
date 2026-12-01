@@ -1,5 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Almoxarifado TechInova</string>
-    <string name="placeholder_inicio">Almoxarifado TechInova\nEstrutura inicial do projeto</string>
+
+    <!-- Login e cadastro -->
+    <string name="login_subtitulo">Controle de estoque do chão de fábrica</string>
+    <string name="cadastro_titulo">Criar conta</string>
+    <string name="cadastro_subtitulo">Preencha os dados para acessar o almoxarifado</string>
+    <string name="hint_nome">Nome completo</string>
+    <string name="hint_email">E-mail</string>
+    <string name="hint_senha">Senha</string>
+    <string name="hint_confirmar_senha">Confirmar senha</string>
+    <string name="btn_entrar">Entrar</string>
+    <string name="btn_criar_conta">Criar conta</string>
+    <string name="btn_ja_tenho_conta">Já tenho conta</string>
+
+    <!-- Menu -->
+    <string name="menu_sair">Sair</string>
+
+    <!-- Tela principal -->
+    <string name="main_saudacao">Olá, %1$s</string>
+    <string name="perfil_almoxarife">Almoxarife</string>
+    <string name="perfil_solicitante">Solicitante</string>
+    <string name="desc_almoxarife">Você controla o estoque: cadastra itens, registra entradas e atende requisições.</string>
+    <string name="desc_solicitante">Você pede material para a linha e acompanha suas requisições.</string>
+    <string name="perfil_pendente_msg">Sua conta foi criada, mas o perfil de acesso é liberado pela equipe responsável. Peça a liberação informando o e-mail %1$s.</string>
+    <string name="usuario_sem_nome">usuário</string>
+
+    <!-- Erros e mensagens -->
+    <string name="erro_nome_obrigatorio">Informe seu nome (mínimo de 3 letras).</string>
+    <string name="erro_email_invalido">Informe um e-mail válido.</string>
+    <string name="erro_senha_curta">A senha deve ter pelo menos 6 caracteres.</string>
+    <string name="erro_senha_vazia">Informe a senha.</string>
+    <string name="erro_senhas_diferentes">As senhas não conferem.</string>
+    <string name="erro_credenciais">E-mail ou senha incorretos.</string>
+    <string name="erro_email_em_uso">Este e-mail já está cadastrado.</string>
+    <string name="erro_senha_fraca">Senha muito fraca. Use pelo menos 6 caracteres.</string>
+    <string name="erro_rede">Sem conexão com a internet. Verifique a rede e tente de novo.</string>
+    <string name="erro_generico">Não foi possível concluir a operação. Tente novamente.</string>
+    <string name="erro_salvar_usuario">Conta criada, mas não foi possível salvar seus dados. Avise a equipe responsável.</string>
+    <string name="erro_carregar_perfil">Não foi possível carregar seu perfil.</string>
 </resources>

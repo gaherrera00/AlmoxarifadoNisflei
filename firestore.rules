@@ -1,0 +1,16 @@
+rules_version = '2';
+
+// Regras PROVISÓRIAS do PR 1 (só a coleção usuarios).
+// O PR de regras (NC3) substitui este arquivo pelas regras completas.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /usuarios/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      // O usuário cria o próprio documento, mas nunca escolhe o perfil (NC4).
+      allow create: if request.auth != null && request.auth.uid == uid
+                    && !('perfil' in request.resource.data);
+      allow update, delete: if false;
+    }
+  }
+}
