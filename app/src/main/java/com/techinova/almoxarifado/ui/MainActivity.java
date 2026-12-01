@@ -123,7 +123,8 @@ public class MainActivity extends AppCompatActivity {
     /** Botões da tela inicial. Cada funcionalidade nova acrescenta suas ações aqui. */
     private void montarAcoes(String perfil) {
         binding.llAcoes.removeAllViews();
-        // As ações de cada perfil são adicionadas nos próximos PRs.
+        adicionarAcao(R.string.acao_itens, R.drawable.ic_list,
+                () -> startActivity(new Intent(this, ItensActivity.class)));
     }
 
     protected void adicionarAcao(@StringRes int texto, @DrawableRes int icone, Runnable acao) {

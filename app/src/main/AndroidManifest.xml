@@ -26,6 +26,14 @@
         <activity
             android:name=".ui.MainActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".ui.ItensActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.ItemFormActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
