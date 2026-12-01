@@ -129,6 +129,11 @@ public class MainActivity extends AppCompatActivity {
         adicionarAcao(R.string.acao_itens, R.drawable.ic_list,
                 () -> startActivity(new Intent(this, ItensActivity.class)));
         adicionarAcao(R.string.acao_ler_codigo, R.drawable.ic_scanner, leitor::iniciar);
+        adicionarAcao(Perfil.ALMOXARIFE.equals(perfil)
+                        ? R.string.acao_requisicoes_pendentes
+                        : R.string.acao_minhas_requisicoes,
+                R.drawable.ic_inbox,
+                () -> startActivity(new Intent(this, RequisicoesActivity.class)));
     }
 
     protected void adicionarAcao(@StringRes int texto, @DrawableRes int icone, Runnable acao) {

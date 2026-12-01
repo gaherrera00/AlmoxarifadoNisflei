@@ -56,6 +56,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".ui.RequisicoesActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".ui.ItemDetalheActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
