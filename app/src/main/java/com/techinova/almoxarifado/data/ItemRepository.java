@@ -18,6 +18,13 @@ public final class ItemRepository {
     private ItemRepository() {
     }
 
+    /** Busca um item pelo código. Devolve null em ok() se ele não existir. */
+    public static void buscar(String codigo, Retorno<Item> retorno) {
+        FirebaseFirestore.getInstance().collection(COLECAO).document(codigo).get()
+                .addOnSuccessListener(doc -> retorno.ok(doc.exists() ? Item.de(doc) : null))
+                .addOnFailureListener(e -> retorno.erro(MensagensErro.traduzir(e)));
+    }
+
     /** Cria o item numa transação: se o código já existir, nada é alterado. */
     public static void criar(Item item, Retorno<Void> retorno) {
         FirebaseFirestore db = FirebaseFirestore.getInstance();

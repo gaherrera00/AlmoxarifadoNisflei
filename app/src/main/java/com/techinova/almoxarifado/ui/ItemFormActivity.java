@@ -14,6 +14,7 @@ import com.techinova.almoxarifado.data.Retorno;
 import com.techinova.almoxarifado.databinding.ActivityItemFormBinding;
 import com.techinova.almoxarifado.model.Item;
 import com.techinova.almoxarifado.model.Perfil;
+import com.techinova.almoxarifado.util.LeitorCodigo;
 import com.techinova.almoxarifado.util.Numeros;
 import com.techinova.almoxarifado.util.Sessao;
 import com.techinova.almoxarifado.util.ValidacaoItem;
@@ -25,6 +26,8 @@ public class ItemFormActivity extends AppCompatActivity {
     public static final String EXTRA_CODIGO = "codigo";
 
     private ActivityItemFormBinding binding;
+    private final LeitorCodigo leitor = new LeitorCodigo(this,
+            codigo -> binding.etCodigo.setText(codigo));
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,6 +48,7 @@ public class ItemFormActivity extends AppCompatActivity {
             }
         }
 
+        binding.tilCodigo.setEndIconOnClickListener(v -> leitor.iniciar());
         binding.btnSalvar.setOnClickListener(v -> salvar());
         binding.etMinimo.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_DONE) {

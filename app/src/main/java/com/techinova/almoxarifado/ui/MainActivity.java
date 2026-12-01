@@ -21,6 +21,7 @@ import com.google.firebase.firestore.ListenerRegistration;
 import com.techinova.almoxarifado.R;
 import com.techinova.almoxarifado.databinding.ActivityMainBinding;
 import com.techinova.almoxarifado.model.Perfil;
+import com.techinova.almoxarifado.util.LeitorCodigo;
 import com.techinova.almoxarifado.util.Sessao;
 
 public class MainActivity extends AppCompatActivity {
@@ -28,6 +29,8 @@ public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
     private FirebaseAuth auth;
     private ListenerRegistration registro;
+    private final LeitorCodigo leitor = new LeitorCodigo(this,
+            codigo -> ItemNavegacao.abrirPorCodigo(this, codigo));
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -125,6 +128,7 @@ public class MainActivity extends AppCompatActivity {
         binding.llAcoes.removeAllViews();
         adicionarAcao(R.string.acao_itens, R.drawable.ic_list,
                 () -> startActivity(new Intent(this, ItensActivity.class)));
+        adicionarAcao(R.string.acao_ler_codigo, R.drawable.ic_scanner, leitor::iniciar);
     }
 
     protected void adicionarAcao(@StringRes int texto, @DrawableRes int icone, Runnable acao) {

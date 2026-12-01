@@ -32,7 +32,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="@string/hint_codigo">
+            android:hint="@string/hint_codigo"
+            app:endIconContentDescription="@string/cd_ler_codigo_campo"
+            app:endIconDrawable="@drawable/ic_scanner"
+            app:endIconMode="custom">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/et_codigo"
