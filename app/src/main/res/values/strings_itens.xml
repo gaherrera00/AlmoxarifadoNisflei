@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="acao_itens">Itens do estoque</string>
+    <string name="titulo_itens">Itens do estoque</string>
+    <string name="hint_busca">Buscar por descrição, código ou local</string>
+    <string name="vazio_itens_titulo">Nenhum item cadastrado</string>
+    <string name="vazio_itens_almoxarife">Toque em + para cadastrar o primeiro item.</string>
+    <string name="vazio_itens_solicitante">Peça ao almoxarife para cadastrar os itens.</string>
+    <string name="vazio_busca_titulo">Nenhum item encontrado</string>
+    <string name="vazio_busca_msg">Tente buscar por outro nome ou código.</string>
+    <string name="erro_carregar_itens">Não foi possível carregar os itens.</string>
+    <string name="item_saldo_fmt">%1$d %2$s</string>
+    <string name="item_codigo_fmt">Código: %1$s</string>
+    <string name="item_local_fmt">Local: %1$s</string>
+    <string name="rotulo_saldo">saldo</string>
+    <string name="cd_novo_item">Cadastrar novo item</string>
+
+    <string name="titulo_novo_item">Novo item</string>
+    <string name="hint_codigo">Código de barras</string>
+    <string name="hint_descricao">Descrição</string>
+    <string name="hint_unidade">Unidade (ex.: un, cx, kg)</string>
+    <string name="hint_local">Localização na prateleira</string>
+    <string name="hint_saldo_inicial">Saldo inicial</string>
+    <string name="hint_minimo">Estoque mínimo</string>
+    <string name="btn_salvar">Salvar</string>
+    <string name="item_cadastrado">Item cadastrado.</string>
+    <string name="erro_codigo_invalido">Código inválido: use de 3 a 48 letras, números, hífen ou ponto.</string>
+    <string name="erro_descricao">Informe a descrição (até 80 caracteres).</string>
+    <string name="erro_unidade">Informe a unidade (até 6 caracteres).</string>
+    <string name="erro_local">Informe a localização (até 40 caracteres).</string>
+    <string name="erro_numero_invalido">Informe um número inteiro maior ou igual a zero.</string>
+</resources>
