@@ -6,12 +6,15 @@ import android.view.View;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
 import com.google.firebase.firestore.Query;
 import com.techinova.almoxarifado.R;
+import com.techinova.almoxarifado.data.AtendimentoRepository;
+import com.techinova.almoxarifado.data.Retorno;
 import com.techinova.almoxarifado.data.RequisicaoRepository;
 import com.techinova.almoxarifado.databinding.ActivityRequisicoesBinding;
 import com.techinova.almoxarifado.model.Perfil;
@@ -33,6 +36,7 @@ public class RequisicoesActivity extends AppCompatActivity {
     protected final RequisicoesAdapter adapter = new RequisicoesAdapter();
     private ListenerRegistration registro;
     private boolean almoxarife;
+    private boolean atendendo = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,6 +55,28 @@ public class RequisicoesActivity extends AppCompatActivity {
 
         binding.recycler.setLayoutManager(new LinearLayoutManager(this));
         binding.recycler.setAdapter(adapter);
+        adapter.setAtender(this::atender);
+    }
+
+    private void atender(Requisicao requisicao) {
+        if (atendendo) {
+            return; // evita toque duplo enquanto a transação roda
+        }
+        atendendo = true;
+        AtendimentoRepository.atender(requisicao.getId(), new Retorno<Long>() {
+            @Override
+            public void ok(Long novoSaldo) {
+                atendendo = false;
+                Snackbar.make(binding.getRoot(),
+                        getString(R.string.requisicao_atendida, novoSaldo), Snackbar.LENGTH_LONG).show();
+            }
+
+            @Override
+            public void erro(String mensagem) {
+                atendendo = false;
+                Snackbar.make(binding.getRoot(), mensagem, Snackbar.LENGTH_LONG).show();
+            }
+        });
     }
 
     @Override

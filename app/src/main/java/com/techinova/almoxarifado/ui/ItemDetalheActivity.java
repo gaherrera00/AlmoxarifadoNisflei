@@ -21,6 +21,7 @@ import com.techinova.almoxarifado.model.Item;
 import com.techinova.almoxarifado.model.Perfil;
 import com.techinova.almoxarifado.util.Numeros;
 import com.techinova.almoxarifado.util.Sessao;
+import com.techinova.almoxarifado.util.Teclado;
 
 /** Ficha do item, atualizada em tempo real. */
 public class ItemDetalheActivity extends AppCompatActivity {
@@ -87,6 +88,7 @@ public class ItemDetalheActivity extends AppCompatActivity {
             return;
         }
 
+        Teclado.esconder(binding.getRoot());
         binding.btnRequisitar.setEnabled(false);
         RequisicaoRepository.criar(codigo, descricaoAtual, unidadeAtual, quantidade, new Retorno<Void>() {
             @Override
@@ -113,6 +115,7 @@ public class ItemDetalheActivity extends AppCompatActivity {
             return;
         }
 
+        Teclado.esconder(binding.getRoot());
         binding.btnEntrada.setEnabled(false);
         EstoqueRepository.registrarEntrada(codigo, quantidade, new Retorno<Long>() {
             @Override
@@ -168,6 +171,9 @@ public class ItemDetalheActivity extends AppCompatActivity {
         unidadeAtual = item.getUnidade();
         descricaoAtual = item.getDescricao();
         binding.tvAlerta.setVisibility(item.abaixoDoMinimo() ? View.VISIBLE : View.GONE);
+
+        binding.tvAlerta.setVisibility(item.abaixoDoMinimo() ? View.VISIBLE : View.GONE);
+
         binding.tvDescricao.setText(item.getDescricao());
         binding.tvCodigo.setText(getString(R.string.ficha_codigo, item.getCodigo()));
         binding.tvUnidade.setText(getString(R.string.ficha_unidade, item.getUnidade()));

@@ -15,6 +15,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.techinova.almoxarifado.R;
 import com.techinova.almoxarifado.databinding.ActivityCadastroBinding;
 import com.techinova.almoxarifado.util.MensagensAuth;
+import com.techinova.almoxarifado.util.Teclado;
 import com.techinova.almoxarifado.util.Validacao;
 
 import java.util.HashMap;
@@ -76,6 +77,7 @@ public class CadastroActivity extends AppCompatActivity {
             return;
         }
 
+        Teclado.esconder(binding.getRoot());
         setCarregando(true);
         auth.createUserWithEmailAndPassword(email, senha).addOnCompleteListener(task -> {
             if (!task.isSuccessful()) {

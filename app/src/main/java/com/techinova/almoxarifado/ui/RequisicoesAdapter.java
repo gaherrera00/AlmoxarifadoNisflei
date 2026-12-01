@@ -38,6 +38,16 @@ public class RequisicoesAdapter extends ListAdapter<Requisicao, RequisicoesAdapt
         }
     };
 
+    public interface Atender {
+        void aoAtender(Requisicao requisicao);
+    }
+
+    private Atender atender;
+
+    public void setAtender(Atender atender) {
+        this.atender = atender;
+    }
+
     public RequisicoesAdapter() {
         super(DIFF);
     }
@@ -65,6 +75,15 @@ public class RequisicoesAdapter extends ListAdapter<Requisicao, RequisicoesAdapt
         } else {
             binding.tvSolicitante.setVisibility(View.GONE);
         }
+
+        // Só o almoxarife atende, e só o que ainda está pendente.
+        boolean podeAtender = Sessao.ehAlmoxarife() && req.pendente();
+        binding.btnAtender.setVisibility(podeAtender ? View.VISIBLE : View.GONE);
+        binding.btnAtender.setOnClickListener(v -> {
+            if (atender != null) {
+                atender.aoAtender(req);
+            }
+        });
 
         if (req.pendente()) {
             binding.chipStatus.setText(R.string.status_pendente);

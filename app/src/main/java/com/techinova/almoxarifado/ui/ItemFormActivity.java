@@ -17,6 +17,7 @@ import com.techinova.almoxarifado.model.Perfil;
 import com.techinova.almoxarifado.util.LeitorCodigo;
 import com.techinova.almoxarifado.util.Numeros;
 import com.techinova.almoxarifado.util.Sessao;
+import com.techinova.almoxarifado.util.Teclado;
 import com.techinova.almoxarifado.util.ValidacaoItem;
 
 /** Cadastro de item (somente almoxarife). */
@@ -103,6 +104,7 @@ public class ItemFormActivity extends AppCompatActivity {
             return;
         }
 
+        Teclado.esconder(binding.getRoot());
         setCarregando(true);
         Item item = new Item(codigo, descricao, unidade, local, saldo, minimo);
         ItemRepository.criar(item, new Retorno<Void>() {

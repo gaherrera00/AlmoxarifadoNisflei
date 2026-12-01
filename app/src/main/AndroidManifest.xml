@@ -18,7 +18,8 @@
 
         <activity
             android:name=".ui.LoginActivity"
-            android:exported="true">
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -27,7 +28,8 @@
 
         <activity
             android:name=".ui.CadastroActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".ui.MainActivity"
@@ -39,7 +41,20 @@
 
         <activity
             android:name=".ui.ItemFormActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.RequisicoesActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".ui.AbaixoMinimoActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.MovimentosActivity"
+            android:exported="false" />
+
         <activity
             android:name=".ui.RequisicoesActivity"
             android:exported="false" />
@@ -54,7 +69,8 @@
 
         <activity
             android:name=".ui.ItemDetalheActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <!-- Deixa a tela de leitura girar com o aparelho (o padrão da biblioteca é paisagem). -->
         <activity
