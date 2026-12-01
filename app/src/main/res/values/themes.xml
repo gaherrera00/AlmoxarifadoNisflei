@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Theme.Almoxarifado" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/azul_aco</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/azul_aco_claro</item>
+        <item name="colorOnPrimaryContainer">@color/azul_aco_escuro</item>
+        <item name="colorSecondary">@color/laranja_seguranca</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/laranja_claro</item>
+        <item name="colorOnSecondaryContainer">@color/marrom_escuro</item>
+        <item name="android:colorBackground">@color/fundo</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="android:statusBarColor">@color/azul_aco_escuro</item>
+    </style>
+
+    <style name="Theme.Almoxarifado" parent="Base.Theme.Almoxarifado" />
+</resources>

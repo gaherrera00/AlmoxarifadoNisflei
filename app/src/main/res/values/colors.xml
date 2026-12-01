@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFFFF</color>
+    <color name="fundo">#FFF4F6F8</color>
+    <color name="azul_aco">#FF1F4E79</color>
+    <color name="azul_aco_escuro">#FF133250</color>
+    <color name="azul_aco_claro">#FFD6E4F2</color>
+    <color name="laranja_seguranca">#FFC25E00</color>
+    <color name="laranja_claro">#FFFFE3CC</color>
+    <color name="marrom_escuro">#FF4A2500</color>
+</resources>
