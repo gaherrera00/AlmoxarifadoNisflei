@@ -26,6 +26,26 @@ public class RegrasEstoqueTest {
         assertFalse(RegrasEstoque.podeReceber(RegrasEstoque.SALDO_MAXIMO, 1));
     }
 
+    @Test
+    public void saida_baixaDoSaldo() {
+        assertEquals(70, RegrasEstoque.saida(100, 30));
+        assertEquals(0, RegrasEstoque.saida(25, 25));
+    }
+
+    @Test
+    public void podeBaixar_recusaSaldoNegativo() {
+        assertFalse(RegrasEstoque.podeBaixar(10, 11));
+        assertFalse(RegrasEstoque.podeBaixar(0, 1));
+        assertFalse(RegrasEstoque.podeBaixar(10, 0));
+        assertFalse(RegrasEstoque.podeBaixar(10, -2));
+        assertTrue(RegrasEstoque.podeBaixar(10, 10));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void saida_maiorQueOSaldoLancaExcecao() {
+        RegrasEstoque.saida(5, 6);
+    }
+
     @Test(expected = IllegalArgumentException.class)
     public void entrada_comQuantidadeInvalidaLancaExcecao() {
         RegrasEstoque.entrada(10, 0);

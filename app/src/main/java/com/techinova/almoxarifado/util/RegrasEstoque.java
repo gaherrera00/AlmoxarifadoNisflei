@@ -13,6 +13,18 @@ public final class RegrasEstoque {
         return quantidade > 0 && saldo >= 0 && saldo + quantidade <= SALDO_MAXIMO;
     }
 
+    /** Uma saída só é válida se a quantidade for positiva e o saldo nunca ficar negativo. */
+    public static boolean podeBaixar(long saldo, long quantidade) {
+        return quantidade > 0 && saldo >= quantidade;
+    }
+
+    public static long saida(long saldo, long quantidade) {
+        if (!podeBaixar(saldo, quantidade)) {
+            throw new IllegalArgumentException("Saída inválida: saldo=" + saldo + ", quantidade=" + quantidade);
+        }
+        return saldo - quantidade;
+    }
+
     public static long entrada(long saldo, long quantidade) {
         if (!podeReceber(saldo, quantidade)) {
             throw new IllegalArgumentException("Entrada inválida: saldo=" + saldo + ", quantidade=" + quantidade);
