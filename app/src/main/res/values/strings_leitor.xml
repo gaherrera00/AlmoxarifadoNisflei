@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="acao_ler_codigo">Ler código de barras</string>
+    <string name="leitor_instrucao">Aponte a câmera para o código de barras</string>
+    <string name="erro_codigo_lido">Código de barras não reconhecido. Tente ler novamente.</string>
+    <string name="item_nao_cadastrado_titulo">Item não cadastrado</string>
+    <string name="item_nao_cadastrado_pergunta">O código %1$s ainda não existe no estoque. Deseja cadastrar o item agora?</string>
+    <string name="item_nao_cadastrado_solicitante">Este item não está cadastrado. Fale com o almoxarife.</string>
+    <string name="cadastrar">Cadastrar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="cd_ler_codigo_campo">Ler código de barras com a câmera</string>
+
+    <string name="titulo_ficha_item">Ficha do item</string>
+    <string name="ficha_codigo">Código de barras: %1$s</string>
+    <string name="ficha_unidade">Unidade: %1$s</string>
+    <string name="ficha_local">Localização: %1$s</string>
+    <string name="ficha_minimo">Estoque mínimo: %1$d %2$s</string>
+    <string name="ficha_item_removido">Este item não existe mais.</string>
+</resources>

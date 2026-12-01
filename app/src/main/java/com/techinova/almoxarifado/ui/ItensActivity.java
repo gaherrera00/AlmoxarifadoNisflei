@@ -17,6 +17,7 @@ import com.techinova.almoxarifado.data.ItemRepository;
 import com.techinova.almoxarifado.databinding.ActivityItensBinding;
 import com.techinova.almoxarifado.model.Item;
 import com.techinova.almoxarifado.model.Perfil;
+import com.techinova.almoxarifado.util.LeitorCodigo;
 import com.techinova.almoxarifado.util.Sessao;
 import com.techinova.almoxarifado.util.Texto;
 
@@ -34,6 +35,8 @@ public class ItensActivity extends AppCompatActivity {
     private ListenerRegistration registro;
     private List<Item> todos = new ArrayList<>();
     private boolean falhaAoCarregar = false;
+    private final LeitorCodigo leitor = new LeitorCodigo(this,
+            codigo -> ItemNavegacao.abrirPorCodigo(this, codigo));
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,9 +48,18 @@ public class ItensActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         binding.toolbar.setNavigationOnClickListener(v -> finish());
+        binding.toolbar.inflateMenu(R.menu.menu_itens);
+        binding.toolbar.setOnMenuItemClickListener(opcao -> {
+            if (opcao.getItemId() == R.id.action_ler_codigo) {
+                leitor.iniciar();
+                return true;
+            }
+            return false;
+        });
 
         binding.recycler.setLayoutManager(new LinearLayoutManager(this));
         binding.recycler.setAdapter(adapter);
+        adapter.setClique(item -> ItemNavegacao.abrirFicha(this, item.getCodigo()));
 
         if (Sessao.ehAlmoxarife()) {
             binding.fabNovo.setVisibility(View.VISIBLE);
