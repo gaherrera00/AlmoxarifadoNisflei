@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="titulo_entrada">Registrar entrada</string>
+    <string name="hint_quantidade">Quantidade</string>
+    <string name="btn_registrar_entrada">Registrar entrada</string>
+    <string name="erro_quantidade_invalida">Informe uma quantidade inteira maior que zero.</string>
+    <string name="entrada_registrada">Entrada registrada. Novo saldo: %1$d %2$s</string>
+</resources>

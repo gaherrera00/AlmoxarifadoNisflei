@@ -1,18 +1,23 @@
 package com.techinova.almoxarifado.ui;
 
 import android.os.Bundle;
+import android.view.View;
+import android.view.inputmethod.EditorInfo;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
 import com.techinova.almoxarifado.R;
+import com.techinova.almoxarifado.data.EstoqueRepository;
 import com.techinova.almoxarifado.data.ItemRepository;
+import com.techinova.almoxarifado.data.Retorno;
 import com.techinova.almoxarifado.databinding.ActivityItemDetalheBinding;
 import com.techinova.almoxarifado.model.Item;
 import com.techinova.almoxarifado.model.Perfil;
+import com.techinova.almoxarifado.util.Numeros;
 import com.techinova.almoxarifado.util.Sessao;
 
 /** Ficha do item, atualizada em tempo real. */
@@ -23,6 +28,7 @@ public class ItemDetalheActivity extends AppCompatActivity {
     private ActivityItemDetalheBinding binding;
     private ListenerRegistration registro;
     private String codigo;
+    private String unidadeAtual = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,6 +44,46 @@ public class ItemDetalheActivity extends AppCompatActivity {
         binding = ActivityItemDetalheBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         binding.toolbar.setNavigationOnClickListener(v -> finish());
+
+        if (Sessao.ehAlmoxarife()) {
+            binding.cardEntrada.setVisibility(View.VISIBLE);
+            binding.btnEntrada.setOnClickListener(v -> registrarEntrada());
+            binding.etQtdEntrada.setOnEditorActionListener((v, actionId, event) -> {
+                if (actionId == EditorInfo.IME_ACTION_DONE) {
+                    registrarEntrada();
+                    return true;
+                }
+                return false;
+            });
+        }
+    }
+
+    private void registrarEntrada() {
+        binding.tilQtdEntrada.setError(null);
+        CharSequence digitado = binding.etQtdEntrada.getText();
+        Long quantidade = Numeros.inteiroPositivo(digitado == null ? "" : digitado.toString());
+        if (quantidade == null) {
+            binding.tilQtdEntrada.setError(getString(R.string.erro_quantidade_invalida));
+            return;
+        }
+
+        binding.btnEntrada.setEnabled(false);
+        EstoqueRepository.registrarEntrada(codigo, quantidade, new Retorno<Long>() {
+            @Override
+            public void ok(Long novoSaldo) {
+                binding.btnEntrada.setEnabled(true);
+                binding.etQtdEntrada.setText("");
+                Snackbar.make(binding.getRoot(),
+                        getString(R.string.entrada_registrada, novoSaldo, unidadeAtual),
+                        Snackbar.LENGTH_LONG).show();
+            }
+
+            @Override
+            public void erro(String mensagem) {
+                binding.btnEntrada.setEnabled(true);
+                Snackbar.make(binding.getRoot(), mensagem, Snackbar.LENGTH_LONG).show();
+            }
+        });
     }
 
     @Override
@@ -73,6 +119,7 @@ public class ItemDetalheActivity extends AppCompatActivity {
     }
 
     protected void exibir(Item item) {
+        unidadeAtual = item.getUnidade();
         binding.tvDescricao.setText(item.getDescricao());
         binding.tvCodigo.setText(getString(R.string.ficha_codigo, item.getCodigo()));
         binding.tvUnidade.setText(getString(R.string.ficha_unidade, item.getUnidade()));
