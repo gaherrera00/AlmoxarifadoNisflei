@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "582245969676",
+    "project_id": "almoxarifado-31035",
+    "storage_bucket": "almoxarifado-31035.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:582245969676:android:ced9d0c1e0bb9a8f1fe329",
+        "android_client_info": {
+          "package_name": "com.techinova.almoxarifado"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClKF7FwlMr33Dd_QzUZ-xko9r5hxcBVbI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
