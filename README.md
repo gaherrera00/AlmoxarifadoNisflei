@@ -9,8 +9,8 @@ Projeto 05 da atividade **TechInova: apps para o chão de fábrica** (Desenvolvi
 |---|---|
 | Gabriel | @gaherreira00 |
 | Gustavo | @GustavoNascimento10 |
-| Bia | @AnnaBeatrizCSA |
-| Isa | @isatambra |
+| Anna Beatriz | @AnnaBeatrizCSA |
+| Isabelly Tambra | @isatambra |
 
 ## O problema
 
@@ -50,8 +50,8 @@ O arquivo `google-services.json` **não** fica no repositório.
 
 | Perfil | E-mail | Senha |
 |---|---|---|
-| Almoxarife | _preencher_ | _preencher_ |
-| Solicitante | _preencher_ | _preencher_ |
+| Almoxarife | anna@gmail.com | 123456 |
+| Solicitante | isa@gmail.com | 123456 |
 
 ## CI/CD
 
