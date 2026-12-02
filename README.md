@@ -7,10 +7,10 @@ Projeto 05 da atividade **TechInova: apps para o chão de fábrica** (Desenvolvi
 
 | Nome | GitHub |
 |---|---|
-| Gabriel | @usuario-gabriel |
-| Gustavo | @usuario-gustavo |
-| Bia | @usuario-bia |
-| Isa | @usuario-isa |
+| Gabriel | @gaherreira00 |
+| Gustavo | @GustavoNascimento10 |
+| Bia | @AnnaBeatrizCSA |
+| Isa | @isatambra |
 
 ## O problema
 
