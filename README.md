@@ -29,7 +29,7 @@ Java 17 · Android (minSdk 24) · Firebase Authentication · Cloud Firestore · 
 
 ## Prints das telas
 
-> Adicionar em `docs/prints/` e referenciar aqui quando o app estiver rodando.
+[docs/prints](docs/prints/).
 
 ## Como configurar o Firebase
 
